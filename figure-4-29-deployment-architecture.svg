@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="920" height="480" fill="#f8fafc"/>
+  <text x="460" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Figure 4.29  -  Production Deployment Architecture</text>
+
+  <rect x="340" y="70" width="240" height="70" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="460" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#4338ca">GitHub Repository</text>
+  <text x="460" y="118" text-anchor="middle" font-size="12" fill="#475569">github.com/khobie/jala</text>
+
+  <line x1="380" y1="140" x2="220" y2="190" stroke="#334155" stroke-width="2"/>
+  <line x1="540" y1="140" x2="700" y2="190" stroke="#334155" stroke-width="2"/>
+
+  <rect x="80" y="190" width="280" height="100" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="220" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7490">Vercel (Frontend)</text>
+  <text x="220" y="242" text-anchor="middle" font-size="12" fill="#475569">React build (Vite)</text>
+  <text x="220" y="262" text-anchor="middle" font-size="11" fill="#0369a1">jala-coral.vercel.app</text>
+
+  <rect x="560" y="190" width="280" height="100" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="700" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">Render (Backend API)</text>
+  <text x="700" y="242" text-anchor="middle" font-size="12" fill="#475569">Node.js + Express</text>
+  <text x="700" y="262" text-anchor="middle" font-size="11" fill="#047857">jala-api.onrender.com</text>
+
+  <line x1="360" y1="240" x2="560" y2="240" stroke="#334155" stroke-width="2"/>
+  <text x="460" y="232" text-anchor="middle" font-size="11" fill="#334155">VITE_API_URL � /api</text>
+
+  <line x1="700" y1="290" x2="700" y2="340" stroke="#334155" stroke-width="2"/>
+  <rect x="520" y="340" width="360" height="90" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="700" y="370" text-anchor="middle" font-size="15" font-weight="700" fill="#c2410c">Aiven Cloud MySQL</text>
+  <text x="700" y="392" text-anchor="middle" font-size="12" fill="#475569">DATABASE_URL / DB_* env vars, SSL enabled</text>
+  <text x="700" y="412" text-anchor="middle" font-size="11" fill="#9a3412">Port 10446 | Database: defaultdb</text>
+
+  <rect x="80" y="360" width="280" height="80" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="220" y="388" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Local Development</text>
+  <text x="220" y="408" text-anchor="middle" font-size="11" fill="#475569">localhost:5173 + localhost:5000 + XAMPP MySQL</text>
+</svg>

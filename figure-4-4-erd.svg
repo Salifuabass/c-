@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="780" fill="#f8fafc"/>
+  <text x="550" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Figure 4.4  -  Entity-Relationship Diagram (ERD)</text>
+  <text x="550" y="56" text-anchor="middle" font-size="13" fill="#64748b">Database: artisan_db (MySQL 8)  -  9 tables</text>
+
+  <defs>
+    <style>
+      .box { fill:#fff; stroke:#334155; stroke-width:1.5; }
+      .title { font-size:13px; font-weight:700; fill:#0f172a; }
+      .field { font-size:10px; fill:#475569; }
+      .line { stroke:#64748b; stroke-width:1.5; fill:none; }
+    </style>
+  </defs>
+
+  <!-- USERS -->
+  <rect class="box" x="40" y="90" width="180" height="130" rx="8"/>
+  <text class="title" x="130" y="112" text-anchor="middle">USERS</text>
+  <text class="field" x="52" y="132">PK id</text>
+  <text class="field" x="52" y="148">name, email, phone</text>
+  <text class="field" x="52" y="164">password, role</text>
+  <text class="field" x="52" y="180">is_phone_verified</text>
+  <text class="field" x="52" y="196">is_active, avatar_url</text>
+
+  <!-- ARTISANS -->
+  <rect class="box" x="280" y="90" width="190" height="150" rx="8"/>
+  <text class="title" x="375" y="112" text-anchor="middle">ARTISANS</text>
+  <text class="field" x="292" y="132">PK id</text>
+  <text class="field" x="292" y="148">FK user_id (UK)</text>
+  <text class="field" x="292" y="164">trade, experience, location</text>
+  <text class="field" x="292" y="180">rating, rating_count</text>
+  <text class="field" x="292" y="196">availability, is_approved</text>
+  <text class="field" x="292" y="212">hourly_rate, whatsapp</text>
+
+  <!-- SERVICES -->
+  <rect class="box" x="530" y="70" width="170" height="110" rx="8"/>
+  <text class="title" x="615" y="92" text-anchor="middle">SERVICES</text>
+  <text class="field" x="542" y="112">PK id, FK artisan_id</text>
+  <text class="field" x="542" y="128">service_name, description</text>
+  <text class="field" x="542" y="144">price, is_active</text>
+
+  <!-- PORTFOLIO -->
+  <rect class="box" x="530" y="210" width="170" height="100" rx="8"/>
+  <text class="title" x="615" y="232" text-anchor="middle">PORTFOLIO_IMAGES</text>
+  <text class="field" x="542" y="252">PK id, FK artisan_id</text>
+  <text class="field" x="542" y="268">image_url, caption</text>
+  <text class="field" x="542" y="284">kind (before/after/general)</text>
+
+  <!-- BOOKINGS -->
+  <rect class="box" x="280" y="320" width="210" height="150" rx="8"/>
+  <text class="title" x="385" y="342" text-anchor="middle">BOOKINGS</text>
+  <text class="field" x="292" y="362">PK id</text>
+  <text class="field" x="292" y="378">FK client_id, FK artisan_id</text>
+  <text class="field" x="292" y="394">FK service_id (optional)</text>
+  <text class="field" x="292" y="410">booking_date, booking_time</text>
+  <text class="field" x="292" y="426">address, description</text>
+  <text class="field" x="292" y="442">status, amount</text>
+
+  <!-- REVIEWS -->
+  <rect class="box" x="40" y="320" width="180" height="120" rx="8"/>
+  <text class="title" x="130" y="342" text-anchor="middle">REVIEWS</text>
+  <text class="field" x="52" y="362">PK id</text>
+  <text class="field" x="52" y="378">FK booking_id (UK)</text>
+  <text class="field" x="52" y="394">FK client_id, FK artisan_id</text>
+  <text class="field" x="52" y="410">rating (1-5), comment</text>
+  <text class="field" x="52" y="426">is_hidden</text>
+
+  <!-- PAYMENTS -->
+  <rect class="box" x="540" y="360" width="180" height="120" rx="8"/>
+  <text class="title" x="630" y="382" text-anchor="middle">PAYMENTS</text>
+  <text class="field" x="552" y="402">PK id</text>
+  <text class="field" x="552" y="418">FK booking_id, FK client_id</text>
+  <text class="field" x="552" y="434">reference (UK), amount</text>
+  <text class="field" x="552" y="450">channel, provider, status</text>
+
+  <!-- NOTIFICATIONS -->
+  <rect class="box" x="780" y="90" width="180" height="110" rx="8"/>
+  <text class="title" x="870" y="112" text-anchor="middle">NOTIFICATIONS</text>
+  <text class="field" x="792" y="132">PK id, FK user_id</text>
+  <text class="field" x="792" y="148">title, message, type</text>
+  <text class="field" x="792" y="164">is_read</text>
+
+  <!-- OTP -->
+  <rect class="box" x="780" y="230" width="180" height="110" rx="8"/>
+  <text class="title" x="870" y="252" text-anchor="middle">OTP_CODES</text>
+  <text class="field" x="792" y="272">PK id, FK user_id</text>
+  <text class="field" x="792" y="288">code_hash, purpose</text>
+  <text class="field" x="792" y="304">expires_at, consumed</text>
+
+  <!-- Lines -->
+  <path class="line" d="M220 155 L280 155"/>
+  <text x="250" y="148" font-size="9" fill="#64748b">1:1</text>
+  <path class="line" d="M470 140 L530 120"/>
+  <text x="500" y="118" font-size="9" fill="#64748b">1:N</text>
+  <path class="line" d="M470 200 L530 240"/>
+  <path class="line" d="M130 220 L130 320"/>
+  <path class="line" d="M130 320 L280 395"/>
+  <path class="line" d="M220 395 L280 395"/>
+  <text x="245" y="388" font-size="9" fill="#64748b">client</text>
+  <path class="line" d="M385 240 L385 320"/>
+  <path class="line" d="M490 395 L540 410"/>
+  <path class="line" d="M220 130 L780 130"/>
+  <text x="500" y="122" font-size="9" fill="#64748b">1:N notifications</text>
+  <path class="line" d="M220 180 L780 260"/>
+  <text x="500" y="205" font-size="9" fill="#64748b">1:N otp</text>
+</svg>

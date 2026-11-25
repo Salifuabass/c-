@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="820" height="320" fill="#f8fafc"/>
+  <text x="410" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Figure 4.5  -  Booking Status State Diagram</text>
+
+  <circle cx="70" cy="160" r="28" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="70" y="165" text-anchor="middle" font-size="11" fill="#334155">Start</text>
+
+  <rect x="130" y="130" width="110" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="185" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">pending</text>
+
+  <rect x="310" y="60" width="120" height="56" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="370" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">accepted</text>
+
+  <rect x="310" y="150" width="120" height="56" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="370" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">rejected</text>
+
+  <rect x="310" y="230" width="120" height="56" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="370" y="263" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">cancelled</text>
+
+  <rect x="520" y="60" width="120" height="56" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="580" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">completed</text>
+
+  <line x1="98" y1="160" x2="128" y2="160" stroke="#334155" stroke-width="2"/>
+  <line x1="240" y1="150" x2="308" y2="95" stroke="#334155" stroke-width="2"/>
+  <line x1="240" y1="160" x2="308" y2="178" stroke="#334155" stroke-width="2"/>
+  <line x1="240" y1="170" x2="308" y2="250" stroke="#334155" stroke-width="2"/>
+  <line x1="430" y1="88" x2="518" y2="88" stroke="#334155" stroke-width="2"/>
+  <line x1="430" y1="88" x2="470" y2="230" stroke="#334155" stroke-width="2"/>
+  <line x1="470" y1="230" x2="310" y2="258" stroke="#334155" stroke-width="2"/>
+
+  <text x="270" y="118" font-size="10" fill="#475569">artisan accepts</text>
+  <text x="255" y="175" font-size="10" fill="#475569">artisan rejects</text>
+  <text x="255" y="220" font-size="10" fill="#475569">client cancels</text>
+  <text x="470" y="78" font-size="10" fill="#475569">artisan completes</text>
+  <text x="455" y="170" font-size="10" fill="#475569">client cancels</text>
+</svg>

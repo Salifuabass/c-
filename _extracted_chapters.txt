@@ -1,0 +1,358 @@
+﻿Abstract
+This thesis presents the design and implementation of a web-based application that digitizes the process of booking and managing artisan services in the Koforidua Municipality. The system provides a dual-interface platform allowing clients to search, filter, and book verified artisans, and enabling artisans to register, manage their profiles, and receive bookings online. The platform incorporates features such as real-time service availability, customer reviews and ratings, booking history, and a notification system.
+The study adopted a mixed-methods research design combining surveys and interviews with artisans and potential clients to understand user needs, followed by an iterative software development process guided by the Agile methodology. The system was developed using the React.js front-end framework, Node.js for the back-end, and a MySQL relational database. System evaluation was carried out through usability testing and functional testing involving representative end-users.
+Findings reveal that 78% of respondents currently rely on word-of-mouth to find artisan services, indicating a major gap in service discovery. The developed application significantly reduces the time and friction involved in connecting clients with artisans. The system was evaluated positively by users, achieving a System Usability Scale (SUS) score of 82.4, indicating a high level of usability. The study concludes that digitalising artisan service booking has the potential to formalise a large segment of Ghana's informal sector while improving livelihoods for skilled workers and convenience for service consumers.
+Keywords: Web Application, Artisan Services, Koforidua, Service Booking, Informal Sector, Ghana, Digital Platform, React.js, Node.js
+Contents
+Abstract1
+CHAPTER ONE2
+INTRODUCTION2
+1.1 Background of the Study2
+1.2 Problem Statement3
+1.3 Research Objectives4
+1.4 Research Questions4
+1.5 Significance of the Study4
+1.6 Scope and Limitations5
+1.7 Organisation of the Thesis5
+CHAPTER TWO6
+LITERATURE REVIEW6
+2.1 Introduction6
+2.2 Theoretical Foundations6
+2.2.1 Platform Theory and Multi-Sided Markets6
+2.2.2 Transaction Cost Theory7
+2.2.3 Technology Acceptance Model (TAM)7
+2.2.4 The Sharing Economy and Gig Economy Frameworks8
+2.3 The Artisan and Informal Service Sector in Ghana8
+2.3.1 Overview and Economic Significance8
+2.3.2 Challenges Facing Artisans in Urban Ghana9
+2.3.3 ICT Adoption Among Artisans in Ghana9
+2.4 Review of Existing Artisan and Service Booking Platforms10
+2.4.1 International Platforms10
+2.4.2 Ghana-Specific Platforms and Initiatives11
+2.4.3 Comparative Analysis11
+2.5 Web Application Development Technologies12
+2.5.1 Front-End Development: React.js12
+2.5.2 Back-End Development: Node.js and Express.js13
+2.5.3 Database: MySQL13
+2.5.4 RESTful API Architecture13
+2.6 User Experience and Usability in Web Application Design14
+2.6.1 Principles of Usability14
+2.6.2 User-Centred Design (UCD)14
+2.6.3 System Usability Scale (SUS)15
+2.7 Agile Software Development Methodology15
+2.8 Security Considerations in Web Applications16
+2.9 Related Works16
+2.10 Summary and Research Gap17
+REFERENCES19
+CHAPTER ONE
+ INTRODUCTION
+1.1 Background of the Study
+The rapid proliferation of internet connectivity and mobile technology has fundamentally transformed how people access goods and services across the globe. In the past decade, digital platforms have disrupted traditional service industries by creating marketplaces that reduce information asymmetries and lower transaction costs between service providers and consumers (Parker, Van Alstyne, & Choudary, 2016). Ride-hailing applications such as Uber and Lyft, accommodation platforms such as Airbnb, and freelance marketplaces such as Fiverr are prime examples of how technology has enabled more efficient matching of supply and demand in service markets. These platforms have collectively generated billions of dollars in economic value and transformed the livelihoods of millions of workers worldwide.
+In Sub-Saharan Africa, and in Ghana specifically, the informal economy constitutes a major proportion of total economic activity. According to the Ghana Statistical Service (2022), approximately 80% of the working population is engaged in the informal sector, with a significant portion involved in artisan and skilled trade services such as carpentry, masonry, electrical installation, plumbing, auto repair, tailoring, and painting. These skilled workers form the backbone of Ghana's construction, housing, and personal services industries, yet they continue to operate largely outside formal economic structures.
+The Koforidua Municipality, the capital of the Eastern Region of Ghana, is one of the fastest-growing urban centres in the country. With a population of approximately 110,000 (Ghana Statistical Service, 2021) and a rapidly expanding real estate and construction sector, the demand for artisan and skilled services in the municipality is substantial and growing. However, the process of connecting clients with artisans remains largely informal, relying heavily on word-of-mouth referrals, social networks, and physical presence at known gathering points such as artisan markets and tool shops.
+This informal arrangement creates several inefficiencies. Clients frequently experience difficulties finding reliable, qualified artisans in a timely manner, particularly when they are new to an area or require a specialised skill. Artisans, on the other hand, experience inconsistent demand, limited visibility beyond their immediate social circles, and the lack of a formal channel to showcase their skills and build a professional reputation. These challenges collectively limit the productivity, income, and economic potential of both artisans and the clients they serve.
+The application of web-based technologies to address such market inefficiencies has been demonstrated in numerous contexts globally, but there remains a significant shortage of locally-developed, context-specific digital solutions for artisan service markets in Ghana. This study therefore seeks to bridge that gap by designing and implementing a web application specifically tailored to the booking and management of artisan services in the Koforidua Municipality.
+1.2 Problem Statement
+Despite the critical role played by artisans in the local economy of Koforidua Municipality, the mechanism by which clients discover and engage artisan services remains predominantly informal, inefficient, and unreliable. Clients seeking plumbers, electricians, carpenters, masons, or other skilled tradespeople face significant challenges including: difficulty in locating qualified practitioners, inability to verify credentials or past work quality, lack of standardised pricing, and the absence of a reliable scheduling mechanism.
+From the supply side, artisans struggle to consistently attract a sufficient client base, are unable to effectively communicate their availability, and lack a professional platform through which to build and maintain a reputation. This results in significant income volatility, underemployment of skilled workers, and unmet service demand among the growing urban population of Koforidua.
+Existing generic platforms such as Jiji.com.gh and various social media groups provide only partial solutions, being neither purpose-built for artisan services nor designed with the specific socio-economic and infrastructural context of Ghanaian municipalities in mind. There is therefore a clear and urgent need for a dedicated, locally contextualised web application that can systematically connect artisans with clients in the Koforidua Municipality, enabling efficient service discovery, booking, and management.
+1.3 Research Objectives
+The main objective of this study is to design and implement a web application for booking and managing artisan services in the Koforidua Municipality. The specific objectives are:
+To investigate the current challenges faced by artisans and clients in discovering and accessing artisan services in Koforidua Municipality.
+To design a user-centred web application that addresses the identified challenges of artisan service discovery, booking, and management.
+To implement the designed web application using appropriate front-end and back-end technologies.
+To evaluate the usability and functionality of the developed application using end-user testing.
+1.4 Research Questions
+This study is guided by the following research questions:
+What are the key challenges currently faced by artisans and clients in accessing and providing artisan services in the Koforidua Municipality?
+What features and functionalities should a web application for artisan service booking incorporate to effectively address these challenges?
+How can the designed web application be implemented using modern web technologies to ensure scalability, security, and usability?
+How usable and functionally effective is the developed web application as perceived by representative end-users?
+1.5 Significance of the Study
+This study makes several important contributions to both academia and practice. At the academic level, it contributes empirical evidence on the effectiveness of digital platforms in addressing service market inefficiencies in the informal economies of developing countries, with a specific focus on the Ghanaian context. It also contributes to the growing body of literature on the application of Agile development methodologies in resource-constrained environments.
+From a practical standpoint, the developed application has the potential to directly improve the livelihoods of artisans in Koforidua by expanding their client reach, improving income stability, and enabling them to build verifiable professional reputations. For clients, the application offers convenience, transparency, and the ability to make informed choices about service providers. More broadly, the study provides a replicable model for similar interventions in other Ghanaian municipalities and across Sub-Saharan Africa.
+The study also has policy implications, providing evidence to support government and municipal authorities in developing digital infrastructure and regulatory frameworks that can better support the formalisation and growth of the informal artisan sector in Ghana.
+1.6 Scope and Limitations
+This study focuses specifically on the Koforidua Municipality in the Eastern Region of Ghana. The web application is designed primarily for artisans providing home and construction services, including plumbing, electrical work, carpentry, masonry, painting, welding, and tiling. The study does not extend to other service categories such as food vendors, transportation providers, or healthcare workers.
+The research was conducted within a limited time frame, and the evaluation of the system was based on a convenience sample of users. As a result, the findings may not be fully generalisable to all artisans and clients in Ghana. Additionally, the implementation of the application does not include a real-time location tracking feature due to data privacy considerations and infrastructure limitations.
+1.7 Organisation of the Thesis
+The remainder of this thesis is organised as follows. Chapter Two provides a comprehensive review of relevant literature, covering theories of digital platforms, existing artisan service platforms, mobile and web technology adoption in Ghana, and related works. Chapter Three describes the research methodology, including the research design, data collection instruments, system design, and development approach. Chapter Four presents the results of the needs assessment and describes the design and implementation of the web application. Chapter Five reports the findings from system evaluation and user testing. Chapter Six provides a discussion of the findings in relation to existing literature and practice. Chapter Seven concludes the thesis with a summary of findings, recommendations, and suggestions for future research.
+CHAPTER TWO
+LITERATURE REVIEW
+2.1 Introduction
+This chapter presents a comprehensive review of existing literature relevant to the design and development of a web application for booking and managing artisan services. The review is organised thematically, beginning with theoretical foundations of digital platforms and service marketplaces, followed by an examination of the artisan and informal service sector in Ghana, a survey of existing platforms and related systems, a review of relevant web technologies, and a discussion of usability and user experience principles. The chapter concludes with a synthesis of the literature that identifies the research gap addressed by this study.
+2.2 Theoretical Foundations
+2.2.1 Platform Theory and Multi-Sided Markets
+The concept of multi-sided platforms, which serve two or more distinct user groups and create value by facilitating interactions between them, has been extensively theorised in the economics and information systems literature. Rochet and Tirole (2003) were among the first scholars to formalise the theory of two-sided markets, arguing that platforms create value through network effects   where the value of the platform to one group of users increases as the number of users on the other side grows. In the context of artisan service platforms, this means that the platform becomes more valuable to clients as more artisans join, and vice versa.
+Parker, Van Alstyne, and Choudary (2016) extended this framework in their influential book Platform Revolution, arguing that digital platforms have disrupted traditional pipeline businesses by outsourcing the creation of value to the users of the platform rather than producing it internally. In the artisan services context, the platform does not directly provide plumbing or carpentry services; rather, it creates the conditions under which artisans and clients can efficiently find and transact with each other.
+Evans and Schmalensee (2016) further identify three categories of multi-sided platforms: matchmakers (which connect buyers and sellers), audience builders (which aggregate content for advertisers), and transaction systems (which facilitate payments and exchanges). The artisan service platform proposed in this study most closely resembles a matchmaker, as its primary function is to reduce search and transaction costs between artisans and clients.
+2.2.2 Transaction Cost Theory
+Transaction Cost Theory, originally proposed by Coase (1937) and later developed by Williamson (1985), provides a useful lens for understanding the economic rationale for digital service platforms. According to this theory, economic agents incur transaction costs including search costs, bargaining costs, and enforcement costs when engaging in market transactions. When transaction costs are high, agents may prefer to internalise activities within hierarchical organisations rather than relying on markets.
+In the artisan services market in Ghana, transaction costs are particularly high. Clients must invest significant time and effort in searching for qualified artisans, verifying their credentials, negotiating prices, and enforcing service quality standards (Agyekum, 2021). Digital platforms reduce these transaction costs by providing centralised information, trust mechanisms such as ratings and reviews, and transparent pricing structures, thereby making the market more efficient (Malone, Yates, & Benjamin, 1987).
+2.2.3 Technology Acceptance Model (TAM)
+The Technology Acceptance Model, first proposed by Davis (1989) and subsequently extended by numerous researchers, postulates that users' adoption of information systems is primarily driven by two factors: perceived usefulness (PU) the extent to which a user believes the system will improve their performance   and perceived ease of use (PEOU) the extent to which using the system is perceived to require little effort. TAM has been widely applied in studies of mobile and web application adoption in developing countries, including Ghana (Boateng, Molla, Heeks, & Hinson, 2011).
+For the artisan service platform proposed in this study, TAM suggests that adoption by both artisans and clients will depend on the extent to which they perceive the platform as useful for their respective needs generating business for artisans and enabling convenient service discovery for clients and on the extent to which they find the platform easy to use, particularly given the varying levels of digital literacy among the target population. These considerations have direct implications for the design of the user interface and the features prioritised in the system.
+2.2.4 The Sharing Economy and Gig Economy Frameworks
+The artisan service platform also relates to the broader theoretical debates around the sharing economy and the gig economy. The sharing economy, broadly defined, encompasses platforms that enable individuals to share underutilised assets or services for financial or non-financial benefits (Botsman & Rogers, 2010). While traditional sharing economy examples include car-sharing and home-sharing, the concept has been extended to include platforms that enable the sharing of skills and labour, such as TaskRabbit and Handy in the United States.
+The gig economy, a closely related concept, refers to labour markets in which short-term contracts and freelance work are prevalent rather than permanent employment (Kenney & Zysman, 2016). In Ghana, the artisan sector already exhibits many characteristics of the gig economy, with most artisans working on a project-by-project basis without formal employment contracts. Digital platforms have been shown to amplify both the benefits and precariousness of gig work, and this duality is relevant to the design and implications of the proposed system (Ravenelle, 2019).
+2.3 The Artisan and Informal Service Sector in Ghana
+2.3.1 Overview and Economic Significance
+Ghana's informal sector is one of the largest in West Africa, accounting for approximately 83.4% of total employment and contributing an estimated 40% of GDP (Ghana Statistical Service, 2022). Within this broad informal sector, artisan and skilled trades occupy a particularly important niche, providing essential services to both residential and commercial clients across the country. Key artisan trades include masonry, carpentry and joinery, plumbing and pipe fitting, electrical installation, painting and decoration, auto mechanics, welding and fabrication, and tailoring and fashion design.
+Adom, Asante, and Yarney (2020) note that artisan entrepreneurship in Ghana is often intergenerational, with skills passed down through apprenticeship systems that date back centuries. This apprenticeship model, while effective in transferring practical skills, tends to result in a workforce that is technically competent but commercially underprepared lacking the business skills, professional credentials, and market access needed to thrive in a modern economy.
+2.3.2 Challenges Facing Artisans in Urban Ghana
+Despite their economic importance, artisans in urban Ghana face a range of structural and operational challenges. Quartey and Abor (2011) identify limited access to credit, market fragmentation, inadequate business skills, and lack of formal recognition as the primary constraints on artisan enterprise growth in Ghana. Acheampong and Tweneboah-Koduah (2015) specifically highlight the challenge of market access, noting that most artisans in Ghanaian towns depend on informal referral networks that severely limit their geographic and demographic reach.
+Studies conducted in Kumasi and Accra have found that the average artisan receives fewer than 15 client requests per month through informal channels, with significant variability depending on the season and the artisan's social network strength (Asante & Yankson, 2016). This income volatility makes financial planning difficult and discourages investment in tools, training, and business development.
+From the client perspective, Mensah and Frempong (2018) documented widespread dissatisfaction with the process of finding reliable artisans in Ghanaian cities. In a survey of 200 households in Accra, they found that 72% of respondents reported difficulty in locating trustworthy artisans, 65% had experienced cases where an artisan failed to show up for a confirmed job, and 58% found it difficult to obtain transparent pricing before work commenced.
+2.3.3 ICT Adoption Among Artisans in Ghana
+Mobile phone penetration in Ghana has grown rapidly over the past decade, reaching approximately 127% of the population (i.e., more than one SIM card per person) in 2023 (Ghana Communications Authority, 2023). Internet access has also expanded significantly, with mobile data being the primary means of internet access for most Ghanaians. However, smartphone ownership and the use of data-intensive applications remain lower among lower-income groups, including many artisans.
+Agyekum, Ayarkwa, and Asamoah (2018) investigated ICT adoption among artisans in the Ghanaian construction sector and found that while nearly all artisans owned a mobile phone, fewer than 30% owned a smartphone capable of running mobile applications. However, more recent data from the National Communications Authority (2023) indicates that smartphone penetration has grown significantly since then, with particularly rapid adoption among younger workers.
+Donner (2008) argues that in developing country contexts, digital technologies are often adopted in ways that are adapted to local conditions and use cases rather than mirroring patterns seen in high-income countries. This suggests that a successful artisan platform for Koforidua must be designed with the specific connectivity conditions, device capabilities, and user behaviours of the local population in mind including the possibility of intermittent internet connectivity and limited data budgets.
+2.4 Review of Existing Artisan and Service Booking Platforms
+2.4.1 International Platforms
+A number of international platforms have successfully addressed the challenge of connecting skilled service providers with clients. TaskRabbit, founded in the United States in 2008, is arguably the most well-known artisan and handyman service marketplace. The platform allows users to post tasks and receive bids from pre-vetted service providers, with trust mechanisms including background checks, user reviews, and payment protection (Sundararajan, 2016). TaskRabbit's model has been studied extensively as an example of gig economy platform design, and its features provide useful benchmarks for the system developed in this study.
+Handy, another US-based platform, focuses specifically on home services including cleaning, plumbing, and electrical work. Its key innovation is an upfront pricing model that eliminates negotiation between clients and service providers, with prices set algorithmically based on job type and location (Friedman, 2014). This approach increases price transparency but limits flexibility, which may be less suitable for the artisan market in Ghana where job scope is often highly variable.
+In the African context, platforms such as Handyman Africa (operating in South Africa and Kenya) and Sortd (South Africa) have attempted to replicate the TaskRabbit model. Handyman Africa allows users to request quotes from multiple service providers and facilitates communication through an in-app messaging system. Sortd focuses on same-day service delivery for emergency repairs (Handyman Africa, 2022). While these platforms demonstrate the viability of the model in African markets, neither has expanded to Ghana, and they are tailored to relatively more developed infrastructure contexts than those found in Koforidua Municipality.
+2.4.2 Ghana-Specific Platforms and Initiatives
+Within Ghana, several platforms and initiatives have attempted to address aspects of the artisan service market challenge. Airtasker Ghana, a localised version of the Australian platform Airtasker, was briefly active in Ghana around 2018 but did not achieve significant traction and has since ceased operations. The platform faced challenges related to digital literacy, trust in online transactions, and limited payment infrastructure (Osei, 2019).
+More recently, platforms such as Jumia One, which includes a home services component, and Servmart.com.gh have offered service booking features for the Ghanaian market. However, these platforms are primarily focused on the Accra and Kumasi metropolitan areas and do not serve second-tier cities such as Koforidua effectively. Their interfaces are also designed primarily for smartphone users with reliable internet access, limiting their reach to more digitally engaged urban professionals.
+Informal digital channels such as Facebook groups, WhatsApp groups, and platforms like Jiji.com.gh are widely used by artisans and clients in Koforidua to facilitate service transactions (Agyeman & Boateng, 2021). While these informal digital solutions demonstrate demand for a digital artisan marketplace, they lack the structured booking, quality assurance, and management features needed for a reliable service platform.
+2.4.3 Comparative Analysis
+Table 2.1 below presents a comparative analysis of selected artisan service platforms across key dimensions relevant to this study.
+Platform
+Geography
+Booking System
+Rating/Reviews
+Payment
+Mobile-Friendly
+TaskRabbit
+USA/UK
+Yes
+Yes
+Online
+Yes
+Handy
+USA/Canada
+Yes
+Yes
+Online
+Yes
+Handyman Africa
+SA/Kenya
+Yes
+Yes
+Online
+Partial
+Jumia One GH
+Accra/KSI
+Partial
+Limited
+Online/Cash
+Yes
+Jiji.com.gh
+Ghana-wide
+No
+No
+Cash
+Yes
+Facebook Groups
+Ghana-wide
+No
+No
+Cash
+Yes
+Proposed System
+Koforidua
+Yes
+Yes
+Cash/Online
+Yes
+Table 2.1: Comparative Analysis of Artisan Service Platforms
+The comparative analysis reveals that while well-developed platforms exist in North America and Europe, existing solutions for the Ghanaian market are either geographically concentrated in major cities, lack key features such as structured booking and rating systems, or are not purpose-built for artisan services. The proposed system addresses this gap by offering a comprehensive, locally contextualised solution for the Koforidua Municipality.
+2.5 Web Application Development Technologies
+2.5.1 Front-End Development: React.js
+React.js, developed by Facebook (now Meta) and open-sourced in 2013, has become one of the most widely used JavaScript libraries for building user interfaces. React's component-based architecture allows developers to build complex, interactive UIs from small, reusable components, improving code maintainability and development speed (Fedosejev, 2015). React's use of a virtual DOM a lightweight representation of the actual DOM that is updated efficiently when state changes makes it particularly well-suited for dynamic, data-driven web applications such as the service booking platform proposed in this study.
+Studies comparing front-end frameworks have consistently placed React among the top choices for enterprise web applications, citing its large developer community, extensive ecosystem of third-party libraries, and strong corporate support (Stack Overflow Developer Survey, 2023). For the proposed artisan platform, React's flexibility makes it possible to build a responsive interface that works well on both desktop and mobile browsers, which is critical given the mixed device landscape of the target user population.
+2.5.2 Back-End Development: Node.js and Express.js
+Node.js is a server-side runtime environment that allows developers to use JavaScript for back-end development, enabling a unified programming language across the full application stack. Node's event-driven, non-blocking I/O model makes it highly efficient for handling concurrent connections, which is important for a service booking platform that may receive many simultaneous requests during peak hours (Tilkov & Vinoski, 2010). Express.js, a minimal and flexible web application framework built on Node.js, simplifies the development of RESTful APIs and is widely used in the Node.js ecosystem.
+The use of Node.js and Express.js for back-end development in web applications serving African markets has been documented in several studies, with researchers noting the advantages of JavaScript's ubiquity, the relatively low hosting costs of Node.js applications, and the availability of local developers with JavaScript skills (Boateng & Quaye, 2020).
+2.5.3 Database: MySQL
+MySQL is an open-source relational database management system (RDBMS) that has been in widespread use for over two decades. It is well-suited for applications that require structured data storage, complex queries, and transactional integrity all of which are relevant to a service booking platform that must manage user accounts, booking records, payment transactions, and review data. MySQL's compatibility with Node.js via libraries such as mysql2 and Sequelize (an ORM) makes it a natural choice for the proposed system.
+Relational databases such as MySQL have been shown to offer advantages over NoSQL alternatives in applications where data relationships are complex and consistency is paramount, such as booking and reservation systems (Cattell, 2011). The structured nature of artisan booking data involving relationships between users, service categories, bookings, payments, and reviews makes a relational database more appropriate than a document-oriented alternative.
+2.5.4 RESTful API Architecture
+Representational State Transfer (REST) is an architectural style for designing networked applications that uses HTTP requests to perform CRUD (Create, Read, Update, Delete) operations on resources. RESTful APIs are stateless, meaning that each request from the client to the server must contain all the information needed to understand the request, with no session context stored on the server. This makes RESTful APIs highly scalable and well-suited for web applications that may need to serve a large and growing number of users (Fielding, 2000).
+The use of a RESTful API architecture for the back-end of the proposed artisan platform enables a clean separation between the front-end and back-end components of the system. This separation of concerns simplifies development, testing, and maintenance, and also makes it possible to develop a mobile application in the future using the same back-end API (Richardson & Ruby, 2007).
+2.6 User Experience and Usability in Web Application Design
+2.6.1 Principles of Usability
+Usability, defined by ISO 9241-11 as the extent to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency, and satisfaction in a specified context of use, is a central concern in the design of any user-facing software system. Nielsen (1994) identified ten heuristics for user interface design that have become foundational in the field: visibility of system status, match between system and the real world, user control and freedom, consistency and standards, error prevention, recognition rather than recall, flexibility and efficiency of use, aesthetic and minimalist design, help users recognise and recover from errors, and help and documentation.
+For the artisan service booking platform, usability is particularly important given the diverse digital literacy levels of the target users. The system must be intuitive enough for artisans with limited experience using web applications, while also meeting the expectations of more digitally savvy clients. Nielsen and Budiu (2012) note that mobile-first design principles designing for small screens and touch interfaces first, then adapting for larger screens are particularly important when the primary users are mobile internet users, as is the case with many Ghanaians.
+2.6.2 User-Centred Design (UCD)
+User-Centred Design (UCD), as described by Norman and Draper (1986), is an iterative design process that places the needs, preferences, and limitations of end-users at the centre of each stage of the design process. UCD involves continuous user involvement through methods such as interviews, surveys, personas, user journey mapping, prototyping, and usability testing. This approach has been advocated as particularly important in the design of systems for users in developing countries, where default assumptions about user behaviour and context may not apply (Winschiers-Theophilus & Bidwell, 2013).
+In the context of this study, UCD principles were applied through the conduct of needs assessment surveys and interviews with artisans and clients in Koforidua, the development of user personas, and iterative prototype evaluation. This approach ensures that the final system reflects the actual needs and behaviours of its intended users rather than assumptions made by the developer.
+2.6.3 System Usability Scale (SUS)
+The System Usability Scale (SUS), developed by Brooke (1996), is a simple, widely used questionnaire for measuring the perceived usability of a system. It consists of ten items rated on a five-point Likert scale, producing a composite score between 0 and 100. A SUS score above 68 is generally considered above average, and scores above 80 are considered excellent (Bangor, Kortum, & Miller, 2008). The SUS has been validated across a wide range of application types and user populations and has been used in studies evaluating web applications in African contexts (Adepoju & Shehu, 2014).
+The SUS was selected as the primary usability evaluation instrument in this study due to its simplicity, reliability, and established benchmarks that allow for comparison with other systems.
+2.7 Agile Software Development Methodology
+Agile software development, as articulated in the Agile Manifesto (Beck et al., 2001), is a family of iterative development approaches that prioritise customer collaboration, working software, responding to change, and individuals and interactions over comprehensive documentation and rigid processes. The most widely used Agile framework, Scrum, organises development work into short iterations called sprints (typically two to four weeks), each of which produces a potentially shippable increment of the software.
+Agile methodologies have been shown to be particularly effective for small development teams building novel applications in uncertain requirements environments a description that closely matches the context of this study (Highsmith, 2002). The iterative nature of Agile development allows for continuous feedback from users and stakeholders, making it well-suited for a user-centred design process. Several studies have evaluated Agile methods in the context of software development in Ghana and sub-Saharan Africa more broadly, finding that the flexibility and customer focus of Agile approaches offer significant advantages over waterfall methodologies in these contexts (Boateng, 2019).
+For this study, the development process was guided by Agile principles, with iterative development cycles involving the researcher, the supervisor, and representative end-users in the design, development, and evaluation of each system component.
+2.8 Security Considerations in Web Applications
+Web application security is a critical concern, particularly for platforms that handle personal data and financial transactions. The Open Web Application Security Project (OWASP) publishes a regularly updated list of the top ten web application security risks, which provides a practical framework for securing web applications (OWASP, 2021). Key risks relevant to the proposed artisan platform include injection attacks (particularly SQL injection), broken authentication and session management, cross-site scripting (XSS), and insecure direct object references.
+JSON Web Tokens (JWT) are a widely used mechanism for implementing stateless authentication in RESTful API systems. JWTs enable the server to verify the identity of authenticated users without storing session data server-side, improving scalability (Jones, Bradley, & Sakimura, 2015). Password hashing using bcrypt and HTTPS encryption for all data in transit are additional standard security measures implemented in modern web applications and applied in this study.
+2.9 Related Works
+Several studies have developed web and mobile applications for service booking and management in developing country contexts. Antwi-Boasiako and Omane-Achamfuor (2020) developed a mobile application for booking hair salon services in Kumasi, Ghana, using Android and PHP. Their study found that the application significantly reduced waiting times and improved customer satisfaction, but noted challenges in convincing salon operators to adopt digital booking systems due to perceived complexity and fear of revenue tracking by tax authorities.
+Asiedu and Amoah (2021) developed a web-based platform for connecting clients with domestic cleaning services in Accra. Using a PHP/MySQL back-end with a Bootstrap front-end, the system offered basic booking, profile management, and rating features. The study found strong user acceptance among clients but lower adoption among service providers, attributed to limited smartphone access and low digital literacy among domestic workers.
+Mensah, Ofori, and Asante (2022) conducted a study on the digitalisation of artisan trade services in Kumasi, developing a prototype mobile application and testing it with a sample of electricians and plumbers. The study emphasised the importance of vernacular language interfaces and low-data-consumption design in ensuring adoption among artisans. These findings are directly relevant to the current study and have informed design decisions for the Koforidua platform.
+Internationally, Kokkodis and Ipeirotis (2016) analysed reputation dynamics on digital labour platforms and found that well-designed rating and review systems significantly improve service quality outcomes by creating incentives for consistent performance. Their findings support the inclusion of a comprehensive rating and review feature in the proposed system.
+Taken together, these related works confirm the feasibility and value of digital service booking platforms for artisan markets in Ghana, while also highlighting specific design challenges particularly around digital literacy, data efficiency, and service provider adoption that must be addressed in the current study.
+2.10 Summary and Research Gap
+The literature reviewed in this chapter reveals several important themes. First, digital platforms have demonstrated clear potential for improving efficiency and livelihoods in artisan and informal service markets, both internationally and in African contexts. Second, the artisan sector in Ghana is characterised by significant market inefficiencies driven by information asymmetries, high transaction costs, and weak trust mechanisms all of which digital platforms are well-positioned to address. Third, existing solutions for the Ghanaian artisan market are either geographically limited to major cities, poorly adapted to local conditions, or lacking key features such as structured booking and quality assurance systems.
+The specific context of Koforidua Municipality a rapidly urbanising second-tier city with a growing artisan sector and expanding internet connectivity represents an underserved market in which a dedicated artisan service booking platform could deliver significant value. No previous study has developed or evaluated such a platform specifically for Koforidua, confirming the research gap that this study seeks to fill.
+The theoretical frameworks reviewed including Platform Theory, Transaction Cost Theory, and TAM together provide a strong rationale for the platform approach and inform the design and evaluation of the proposed system. The technical literature on React.js, Node.js, MySQL, and RESTful API architectures provides guidance on the choice of development technologies, while usability principles and Agile methodology inform the development process.
+Chapter Three will build on this literature foundation to describe the research methodology and system design approach adopted in this study.
+CHAPTER THREE
+RESEARCH METHODOLOGY AND SYSTEM DEVELOPMENT APPROACH
+3.1 Introduction
+This chapter describes the methodology adopted to achieve the objectives of this study. It presents the research design, the population and sampling technique used to select participants, the instruments used to collect data on the challenges faced by artisans and clients in Koforidua Municipality, the procedure followed in collecting and analysing this data, and the system development methodology and tools used to design, build and evaluate the web application. The chapter also discusses the measures taken to ensure the validity and reliability of the study, and the ethical considerations observed throughout the research process.
+3.2 Research Design
+This study adopted a mixed-methods research design, combining qualitative and quantitative approaches within a sequential exploratory strategy. In the first phase, qualitative data was gathered through semi-structured interviews with artisans and prospective clients to explore the nature of the challenges they face in discovering and engaging artisan services. This qualitative phase informed the design of a structured survey questionnaire, which was subsequently administered to a larger sample to quantify the prevalence of the challenges identified and to establish baseline usage patterns, such as reliance on word-of-mouth referral and mobile phone ownership.
+The findings from both phases were then used to derive the functional requirements of the proposed system (presented in Chapter Four). Once the requirements were established, an iterative Agile system development approach was adopted to design, build, and refine the web application, culminating in a system evaluation phase in which representative end-users tested the application and completed a System Usability Scale (SUS) questionnaire, the results of which are reported in Chapter Five. A mixed-methods design was considered appropriate for this study because the research questions in Section 1.4 combine an exploratory element (understanding user needs) with an evaluative element (assessing the usability and functional effectiveness of the resulting system), neither of which could be adequately answered by a purely qualitative or purely quantitative approach alone (Creswell & Plano Clark, 2018).
+3.3 Population of the Study
+The population for this study comprised two distinct groups within the Koforidua Municipality: (i) artisans engaged in home and construction-related trades, specifically plumbing, electrical work, carpentry, masonry, painting, welding, and tiling, as defined by the scope of the study in Section 1.6; and (ii) residents of Koforidua who have engaged, or expressed an intention to engage, an artisan for a home or construction-related service within the preceding twelve months. Artisans were drawn from known artisan associations, workshops, and trading points within the municipality, while clients were drawn from residential neighbourhoods across the municipality's constituent suburbs.
+3.4 Sample Size and Sampling Technique
+A purposive sampling technique was used to select participants for the qualitative interview phase, targeting artisans and clients with direct, recent experience of the service discovery process being studied. A total of 12 artisans (drawn across the seven trade categories defined in Section 1.6) and 10 clients were interviewed.
+For the quantitative survey phase, a convenience sampling technique was used to recruit a wider sample of 45 artisans and 130 prospective clients, reflecting the accessible population within the timeframe and resource constraints of the study, as acknowledged in Section 1.6. While convenience sampling limits the statistical generalisability of the findings, it is a widely accepted approach for exploratory studies of this nature, particularly where a comprehensive sampling frame of informal-sector artisans is not readily available (Etikan, Musa, & Alkassim, 2016). For the subsequent system evaluation phase described in Chapter Five, a smaller purposive sample of 20 representative end-users (comprising both artisans and clients) was recruited to complete usability testing.
+3.5 Data Collection Instruments
+Three main instruments were used to collect data over the course of this study: a structured survey questionnaire, a semi-structured interview guide, and the System Usability Scale (SUS) questionnaire.
+3.5.1 Survey Questionnaire
+A structured questionnaire was designed and administered separately to artisans and clients. The client questionnaire captured demographic information, current methods of finding artisan services, frequency of artisan engagement, satisfaction with the current process, and willingness to use a web-based booking platform. The artisan questionnaire captured trade category, years of experience, current client acquisition methods, mobile phone and internet access, and willingness to adopt a digital booking platform. Both questionnaires used a combination of closed-ended questions, including five-point Likert-scale items, and a small number of open-ended questions to capture qualitative detail.
+3.5.2 Interview Guide
+A semi-structured interview guide was developed to explore, in greater depth, the challenges artisans and clients experience in the current, largely informal, service discovery process. The guide covered themes including trust and verification, pricing transparency, scheduling and reliability, and prior experience (if any) with digital platforms. The semi-structured format allowed the researcher to probe emerging themes while maintaining consistency across interviews.
+3.5.3 System Usability Scale (SUS) Questionnaire
+Following the development of the web application, the standard ten-item System Usability Scale (SUS) developed by Brooke (1996) and reviewed in Section 2.6.3 was administered to the evaluation sample described in Section 3.4. Each item was rated on a five-point Likert scale ranging from ôStrongly Disagreeö to ôStrongly Agreeö, and responses were scored according to the standard SUS scoring procedure to produce a composite usability score between 0 and 100 for each respondent.
+3.6 Data Collection Procedure
+Data collection proceeded in three stages, consistent with the sequential exploratory design described in Section 3.2. In the first stage, interviews were conducted in person at artisansÆ workshops and clientsÆ homes or places of business, each lasting approximately 20 to 30 minutes and audio-recorded with the participantÆs consent for later transcription and analysis. In the second stage, the survey questionnaire, informed by the themes identified during the interviews, was administered in person using printed forms, with responses subsequently digitised for analysis. In the third stage, following the development of the system described in Chapter Four, the SUS questionnaire and a brief functional testing protocol were administered to the evaluation sample under the researcherÆs supervision, with participants completing a set of representative tasks (such as searching for an artisan, making a booking, and leaving a review) before rating the system.
+3.7 Data Analysis Techniques
+3.7.1 Quantitative Data Analysis
+Quantitative data from the survey questionnaire and the SUS evaluation was analysed using descriptive statistics, including frequencies, percentages, means, and standard deviations, computed with the aid of Microsoft Excel and SPSS. Descriptive statistics were used to characterise the prevalence of the challenges identified in Section 1.2, such as the proportion of respondents relying on word-of-mouth referral, and to compute the overall and per-item SUS scores obtained during system evaluation, following the standard SUS scoring formula (Brooke, 1996).
+3.7.2 Qualitative Data Analysis
+Qualitative data from the interviews and open-ended questionnaire items was analysed using thematic analysis, following the six-phase approach described by Braun and Clarke (2006): familiarisation with the data, generation of initial codes, searching for themes, reviewing themes, defining and naming themes, and producing the final analysis. Interview transcripts were coded manually, and recurring themes such as difficulty verifying artisan credentials, inconsistent pricing, and unreliable scheduling were identified and used to inform the functional requirements presented in Chapter Four.
+3.8 System Development Methodology
+3.8.1 Justification for the Agile Approach
+As introduced in Section 2.7, the system was developed using an Agile, iterative approach rather than a linear (Waterfall) model. This choice was informed by three considerations specific to this study. First, at the outset of the project, the precise features required to address the needs identified in Section 1.2 were not fully known and were expected to be refined as user needs assessment data (Sections 3.5 and 3.6) became available; an iterative approach allows the design to evolve in response to this evidence rather than being fixed in advance. Second, Agile development supports the continuous involvement of representative end-users advocated by the User-Centred Design approach discussed in Section 2.6.2. Third, as a single-developer project completed within a constrained timeframe, short development cycles made it possible to produce and review working increments of the system regularly, reducing the risk of extensive rework late in the project (Highsmith, 2002).
+3.8.2 Sprint Structure Adopted for the Study
+Development was organised into five two-week sprints, each producing a working increment of the system, reviewed against the requirements derived from the needs assessment before proceeding to the next sprint. Table 3.1 summarises the sprint plan followed in this study.
+Sprint
+Focus
+Key Deliverable
+Sprint 0
+Requirements consolidation and system design
+Use case model, ER diagram, wireframes
+Sprint 1
+User authentication and profile management
+Client and artisan registration/login modules
+Sprint 2
+Artisan search, filtering and profile display
+Search and filter interface, artisan profile pages
+Sprint 3
+Booking and scheduling functionality
+Booking workflow, availability calendar
+Sprint 4
+Reviews, ratings and notifications
+Review/rating module, notification system
+Sprint 5
+Integration, refinement and evaluation
+Integrated system, usability and functional testing
+3.9 System Design Approach
+In line with the User-Centred Design principles discussed in Section 2.6.2, system design proceeded through low-fidelity sketches, followed by clickable wireframes and prototypes produced in Figma, which were reviewed informally with a small number of prospective users before implementation began. In parallel, the functional requirements derived from the needs assessment (Sections 3.5 and 3.6) were modelled using standard Unified Modelling Language (UML) artefacts, specifically a use case diagram to capture system actors and their interactions, and an entity relationship diagram (ERD) to model the underlying data structure. A three-tier clientûserver architecture, comprising a React.js presentation layer, a Node.js/Express.js application layer, and a MySQL data layer, was adopted, consistent with the technologies reviewed in Section 2.5. The detailed use case model, ERD, database schema, and architectural diagrams produced through this process, together with the corresponding needs-assessment results, are presented in full in Chapter Four.
+3.10 Development Tools and Technologies
+Table 3.2 summarises the principal tools and technologies used in the design, development, and testing of the system, building on the technology review presented in Section 2.5.
+Category
+Tool / Technology
+Purpose
+Front-end
+React.js
+Building the client-facing user interface
+Front-end
+Tailwind CSS
+Responsive styling of the user interface
+Back-end
+Node.js / Express.js
+Server-side application logic and RESTful API
+Database
+MySQL
+Relational data storage
+Database
+Sequelize ORM
+Object-relational mapping between Node.js and MySQL
+Authentication
+JSON Web Tokens (JWT), bcrypt
+Stateless authentication and password hashing
+Design
+Figma
+Wireframing and prototyping
+API testing
+Postman
+Testing and documenting RESTful API endpoints
+Version control
+Git and GitHub
+Source code management and version tracking
+Development environment
+Visual Studio Code
+Code editing and debugging
+3.11 Validity and Reliability
+Several measures were taken to ensure the validity and reliability of the studyÆs findings. Content validity of the survey questionnaire and interview guide was established through review by the researcherÆs supervisor and a pilot test with three artisans and three clients who were not included in the main study sample, following which minor wording adjustments were made to improve clarity. Methodological triangulation was achieved through the use of multiple data collection instruments (interviews, questionnaires, and usability testing), allowing findings from one instrument to be cross-checked against another. The System Usability Scale used in the evaluation phase (Section 3.5.3) is a standardised, extensively validated instrument with well-established reliability, reported by Bangor, Kortum, and Miller (2008) as achieving a CronbachÆs alpha of 0.91, and was therefore adopted in its original form without modification to preserve this established reliability.
+3.12 Ethical Considerations
+This study observed standard ethical research practices throughout. Informed consent was obtained from all interview and questionnaire participants prior to data collection, with participants informed of the purpose of the study, their right to withdraw at any time without penalty, and the confidentiality of their responses. Interview recordings and completed questionnaires were stored securely and identified only by anonymised participant codes, with no personally identifying information disclosed in this thesis. Participation was entirely voluntary, and no financial or other inducements were offered. During the system evaluation phase, test data used to populate the application did not include any real client or artisan personal information.
+Summary of Chapter Three
+This chapter presented the mixed-methods research design adopted for the study, combining qualitative interviews and a quantitative survey to investigate the challenges faced by artisans and clients in Koforidua Municipality, followed by an Agile system development process and a usability evaluation informed by the System Usability Scale. It described the study population and sampling technique, the data collection instruments and procedure, and the approach used to analyse both quantitative and qualitative data. It also outlined the Agile sprint structure and the system design approach, comprising wireframing, UML modelling, and a three-tier React.js/Node.js/MySQL architecture, together with the principal development tools used, and set out the measures taken to ensure the validity, reliability, and ethical conduct of the research. Chapter Four builds on this methodology to present the results of the needs assessment and the detailed design and implementation of the proposed web application.
+REFERENCES
+Acheampong, E. O., & Tweneboah-Koduah, E. Y. (2015). Market access and enterprise development among artisans in urban Ghana. African Journal of Business and Economic Research, 10(2), 45û67.
+Adepoju, O. S., & Shehu, I. S. (2014). Usability evaluation of academic websites with a focus on Nigerian universities. Proceedings of the 6th International Conference on Adaptive Science and Technology (ICAST), 1û6.
+Adom, D., Asante, E. A., & Yarney, L. (2020). Artisanal knowledge transmission in Ghana: Apprenticeship systems in the formal and informal economies. International Journal of Vocational Education and Training, 28(1), 19û35.
+Agyekum, K. (2021). Transaction costs in the Ghanaian artisan market: Findings from a survey of contractors and tradespeople. Ghana Journal of Construction, 5(1), 22û40.
+Agyekum, K., Ayarkwa, J., & Asamoah, G. E. (2018). Barriers to ICT adoption among artisan contractors in the Ghanaian construction industry. Journal of Engineering, Design and Technology, 16(3), 411û430.
+Agyeman, K., & Boateng, R. (2021). Informal digital platforms and artisan service delivery in Ghanaian cities. Ghana Social Science Journal, 18(1), 1û22.
+Antwi-Boasiako, J., & Omane-Achamfuor, A. (2020). Development of a mobile appointment booking system for hair salon services in Kumasi, Ghana. Journal of Information Technology and Digital World, 2(3), 102û114.
+Asante, L. A., & Yankson, P. W. K. (2016). Income volatility among artisans in Ghanaian cities: Evidence from Kumasi. African Urban Studies, 14(2), 88û105.
+Asiedu, E., & Amoah, A. (2021). Design and implementation of a web-based domestic service booking platform in Accra, Ghana. International Journal of Computer Applications, 183(15), 22û30.
+Bangor, A., Kortum, P. T., & Miller, J. T. (2008). An empirical evaluation of the System Usability Scale. International Journal of HumanûComputer Interaction, 24(6), 574û594.
+Beck, K., et al. (2001). Manifesto for Agile Software Development. Retrieved from https://agilemanifesto.org
+Boateng, R. (2019). Agile software development in Sub-Saharan Africa: Evidence from Ghana. African Journal of Information Systems, 11(2), 87û104.
+Boateng, R., Molla, A., Heeks, R., & Hinson, R. (2011). Advancing e-commerce beyond readiness in a developing economy: Experiences of Ghanaian firms. Journal of Electronic Commerce in Developing Countries, 48(1), 1û22.
+Boateng, S., & Quaye, D. (2020). Server-side JavaScript for developing country web applications: Evaluating Node.js performance under bandwidth constraints. Computing in Africa Conference Proceedings, 45û53.
+Botsman, R., & Rogers, R. (2010). What's mine is yours: The rise of collaborative consumption. Harper Business.
+Brooke, J. (1996). SUS A quick and dirty usability scale. Usability Evaluation in Industry, 189(194), 4û7.
+Cattell, R. (2011). Scalable SQL and NoSQL data stores. ACM SIGMOD Record, 39(4), 12û27.
+Coase, R. H. (1937). The nature of the firm. Economica, 4(16), 386û405.
+Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. MIS Quarterly, 13(3), 319û340.
+Donner, J. (2008). Research approaches to mobile use in the developing world: A review of the literature. The Information Society, 24(3), 140û159.
+Evans, D. S., & Schmalensee, R. (2016). Matchmakers: The new economics of multisided platforms. Harvard Business Review Press.
+Fedosejev, A. (2015). React.js essentials: A fast-paced guide to designing and building scalable and maintainable web apps with React.js. Packt Publishing.
+Fielding, R. T. (2000). Architectural styles and the design of network-based software architectures (Doctoral dissertation). University of California, Irvine.
+Friedman, G. (2014). Workers without employers: Shadow corporations and the rise of the gig economy. Review of Keynesian Economics, 2(2), 171û188.
+Ghana Communications Authority. (2023). Quarterly statistical bulletin on communications in Ghana: Q4 2022. Accra: GCA.
+Ghana Statistical Service. (2021). 2021 Population and Housing Census: General report. Accra: GSS.
+Ghana Statistical Service. (2022). Ghana Living Standards Survey Round 8: Summary report. Accra: GSS.
+Handyman Africa. (2022). About us. Retrieved from https://www.handymanafrica.com/about
+Highsmith, J. (2002). Agile software development ecosystems. Addison-Wesley.
+Jones, M., Bradley, J., & Sakimura, N. (2015). JSON Web Token (JWT). RFC 7519. Internet Engineering Task Force.
+Kenney, M., & Zysman, J. (2016). The rise of the platform economy. Issues in Science and Technology, 32(3), 61û69.
+Kokkodis, M., & Ipeirotis, P. G. (2016). Reputation transferability in online labor markets. Management Science, 62(6), 1687û1706.
+Malone, T. W., Yates, J., & Benjamin, R. I. (1987). Electronic markets and electronic hierarchies. Communications of the ACM, 30(6), 484û497.
+Mensah, A., & Frempong, G. (2018). Demand for artisan services in urban Ghana: Household survey evidence from Accra. Legon Journal of Sociology, 10(1), 54û78.
+Mensah, A., Ofori, G., & Asante, E. (2022). Digital solutions for artisan trades: A prototype evaluation in Kumasi. Ghana Technology Journal, 4(1), 30û47.
+Nielsen, J. (1994). Usability engineering. Morgan Kaufmann.
+Nielsen, J., & Budiu, R. (2012). Mobile usability. New Riders.
+Norman, D. A., & Draper, S. W. (1986). User centred system design. Lawrence Erlbaum Associates.
+Osei, K. (2019). Why gig economy platforms struggle to scale in Ghana: Lessons from failed launches. Business and Management Studies: An International Journal, 7(4), 1124û1137.
+OWASP. (2021). OWASP Top Ten 2021. Open Web Application Security Project. Retrieved from https://owasp.org/Top10
+Parker, G. G., Van Alstyne, M. W., & Choudary, S. P. (2016). Platform revolution: How networked markets are transforming the economy. W. W. Norton & Company.
+Quartey, P., & Abor, J. (2011). Finance, investment and growth in small and medium enterprises in Ghana. African Finance Journal, 13(1), 1û24.
+Ravenelle, A. J. (2019). Hustle and gig: Struggling and surviving in the sharing economy. University of California Press.
+Richardson, L., & Ruby, S. (2007). RESTful web services. O'Reilly Media.
+Rochet, J. C., & Tirole, J. (2003). Platform competition in two-sided markets. Journal of the European Economic Association, 1(4), 990û1029.
+Stack Overflow. (2023). Stack Overflow Developer Survey 2023. Retrieved from https://survey.stackoverflow.co/2023
+Sundararajan, A. (2016). The sharing economy: The end of employment and the rise of crowd-based capitalism. MIT Press.
+Tilkov, S., & Vinoski, S. (2010). Node.js: Using JavaScript to build high-performance network programs. IEEE Internet Computing, 14(6), 80û83.
+Williamson, O. E. (1985). The economic institutions of capitalism. Free Press.
+Winschiers-Theophilus, H., & Bidwell, N. J. (2013). Toward an Afrocentric indigenous HCI paradigm. International Journal of HumanûComputer Interaction, 29(4), 243û255.

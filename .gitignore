@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Env (secrets stay local; .env.production only has public VITE_* URLs)
+.env
+**/.env
+!.env.example
+!**/.env.production
+
+# Build output
+dist/
+build/
+
+# Uploads (local fallback storage)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
